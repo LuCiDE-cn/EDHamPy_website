@@ -1,0 +1,63 @@
+#software { padding-block:clamp(34px,4vw,56px); }
+#software .section-intro { gap:clamp(12px,2.2vw,32px); margin-bottom:18px; }
+.forge-workflow { list-style:none; margin:0; padding:0; }
+.forge-workflow li { border-top:1px solid var(--rule); padding-block:clamp(24px,3vw,44px); }
+.forge-workflow figure {
+  display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr);
+  align-items:start; column-gap:clamp(22px,4vw,56px);
+}
+.forge-workflow h3 span { display:block; margin-bottom:12px; color:var(--accent); font:var(--size-label)/1 var(--mono); }
+.forge-workflow figcaption p { margin-top:10px; max-width:min(45ch,var(--reading-width)); overflow-wrap:anywhere; }
+.forge-workflow img { display:block; width:100%; height:auto; border:1px solid var(--keyline); }
+.forge-workflow figure a { cursor:zoom-in; }
+.forge-workflow figure a:hover img { border-color:var(--accent); }
+@media(max-width:740px) {
+  .forge-workflow figure { grid-template-columns:1fr; gap:16px; }
+  .forge-workflow h3 span { display:inline; margin-right:6px; }
+}
+.forge-tabs{display:flex;flex-wrap:wrap;gap:4px clamp(8px,1.6vw,22px);border-bottom:1px solid var(--rule)}
+.forge-tabs button{display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 8px;border:0;border-bottom:3px solid transparent;color:var(--text);background:transparent;font-size:clamp(.9375rem,.85rem + .3vw,1.125rem);font-weight:700}
+.forge-tabs button span{font:var(--size-meta) var(--mono);color:var(--muted)}
+.forge-tabs button:hover{color:var(--accent);background:var(--surface)}
+.forge-tabs button[aria-selected=true]{border-color:var(--accent);color:var(--accent)}
+/* Share a centered text row and an image frame across all five steps. */
+.forge-tabs:not([hidden]) + .forge-workflow{
+  display:grid;grid-template-rows:1fr auto 1fr;margin-top:clamp(14px,1.8vw,24px)
+}
+.forge-tabs:not([hidden]) + .forge-workflow li,
+.forge-tabs:not([hidden]) + .forge-workflow figure{
+  display:grid;grid-area:1/1/span 3/2;grid-template-rows:subgrid
+}
+.forge-tabs:not([hidden]) + .forge-workflow li{border:0;padding:0}
+.forge-tabs:not([hidden]) + .forge-workflow figcaption{grid-area:2/1}
+.forge-tabs:not([hidden]) + .forge-workflow figure a{
+  grid-area:1/2/span 3/3;position:relative;width:100%;aspect-ratio:1.48;max-height:31rem;
+  border:1px solid var(--keyline);background:var(--surface);border-radius:5px
+}
+.forge-tabs:not([hidden]) + .forge-workflow figure a:hover{border-color:var(--accent)}
+.forge-tabs:not([hidden]) + .forge-workflow img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border:0
+}
+.forge-workflow li[inert]{visibility:hidden}
+@media(max-width:740px){
+  .forge-tabs:not([hidden]) + .forge-workflow{grid-template-rows:auto auto;row-gap:14px}
+  .forge-tabs:not([hidden]) + .forge-workflow li,
+  .forge-tabs:not([hidden]) + .forge-workflow figure{
+    grid-row:1/span 2
+  }
+  .forge-tabs:not([hidden]) + .forge-workflow figcaption{grid-row:1}
+  .forge-tabs:not([hidden]) + .forge-workflow figure a{
+    grid-area:2/1;aspect-ratio:1.38;max-height:26rem
+  }
+}
+.forge-tabs:not([hidden]) + .forge-workflow h3 span{display:none}
+@media(prefers-reduced-motion:no-preference){
+  .forge-tabs[data-interacted] + .forge-workflow li:not([inert]) figure{
+    animation:forge-step-in 180ms ease-out
+  }
+  @keyframes forge-step-in{from{opacity:.52}to{opacity:1}}
+}
+@media(max-width:520px){
+  .forge-tabs{gap:2px 5px}
+  .forge-tabs button{padding-inline:5px}
+}
